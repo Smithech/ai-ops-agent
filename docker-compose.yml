@@ -15,3 +15,5 @@ services:
       - ./agent-service/.env
     depends_on:
       - mock-api
+    volumes:
+      - ./shared/data:/data
