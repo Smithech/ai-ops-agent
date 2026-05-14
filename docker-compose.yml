@@ -6,3 +6,12 @@ services:
       - "8001:8001"
     volumes:
       - ./shared/data:/data
+  
+  agent-service:
+    build: ./agent-service
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./agent-service/.env
+    depends_on:
+      - mock-api
