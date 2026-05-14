@@ -9,13 +9,27 @@ class MockAPIClient:
         self.base_url = settings.mock_api_url
 
     def get_order(self, order_id: int) -> dict:
-        response = httpx.get(
-            f"{self.base_url}/orders/{order_id}"
-        )
+        
+        try:
+            response = httpx.get(
+                f"{self.base_url}/orders/{order_id}"
+            )
+            
+            response.raise_for_status()
 
-        response.raise_for_status()
+            return response.json()
+        
+        except httpx.HTTPError as exc:
 
-        return response.json()
+            logger.error(
+                "mock_api_error",
+                endpoint="orders",
+                error=str(exc),
+            )
+
+            raise ExternalAPIError(
+                "Failed to fetch order"
+            )
 
     def get_ticket(self, ticket_id: int) -> dict:
         response = httpx.get(
