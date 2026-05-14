@@ -1,0 +1,8 @@
+services:
+
+  mock-api:
+    build: ./mock-api
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./shared/data:/data
