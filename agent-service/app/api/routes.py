@@ -65,7 +65,10 @@ def chat(
             session_id=payload.session_id,
         )
 
-        return ChatResponse(answer=answer)
+        return ChatResponse(
+            success=True,
+            answer=answer
+        )
 
     except Exception as exc:
 
