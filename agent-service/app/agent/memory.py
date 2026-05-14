@@ -12,6 +12,13 @@ class MemoryService:
         role: str,
         message: str,
     ) -> None:
+        
+        logger.info(
+            "saving_conversation_memory",
+            session_id=session_id,
+            role=role,
+        )
+
         db: Session = SessionLocal()
 
         memory = ConversationMemory(
@@ -29,6 +36,11 @@ class MemoryService:
         session_id: str,
         limit: int = 6,
     ) -> list[dict]:
+        
+        logger.info(
+            "loading_conversation_memory",
+            session_id=session_id,
+        )
 
         db: Session = SessionLocal()
 
